@@ -1,44 +1,44 @@
 {
   "macos": {
     "arm64": {
-      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.13/QMix-macOS-arm64-1.0.13.pkg",
-      "r2": "https://downloads.qmix.top/QMix-macOS-arm64-1.0.13.pkg"
+      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.14/QMix-macOS-arm64-1.0.14.pkg",
+      "r2": ""
     },
     "x86_64": {
-      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.13/QMix-macOS-x86_64-1.0.13.pkg",
-      "r2": "https://downloads.qmix.top/QMix-macOS-x86_64-1.0.13.pkg"
+      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.14/QMix-macOS-x86_64-1.0.14.pkg",
+      "r2": ""
     }
   },
   "release": {
     "macos": {
       "arm64": {
-        "sha256": "d1bb123367856f97dd6df8c3f0307fd2faf54662710770bbc050f5a28e36922b"
+        "sha256": "0e6d078e3ba9bbeb71f05f7398801a6845a8cfc5573e465b5bb556b0d65284ef"
       },
-      "version": "1.0.13",
+      "version": "1.0.14",
       "x86_64": {
-        "sha256": "d2a2cb6c70e34051151b834b1a0817e72da48262009b017103aca6201475f7e1"
+        "sha256": "c23cc49ad08aa36e507870ded92e9313a1a5043e5be1f73ddec4fe4e3f2b8dd3"
       },
       "available": true
     },
     "windows": {
       "arm64": {
-        "sha256": "ff41abf22cf61330be317071cdfd91d1646f1afdefce0befed86e97df281885f"
+        "sha256": "629596b4a805405d4f2fcb8db28b0ae0022b56b50c0d3c7374c978692661632f"
       },
       "available": true,
-      "version": "1.0.13",
+      "version": "1.0.14",
       "x64": {
-        "sha256": "397668ebe316046f0ea076e2e3fced90e8fe59367158708128165169398c0a27"
+        "sha256": "660d020245375c8649660979826e796dea4cf15fb33b1337c1a35b008d6bf74e"
       }
     }
   },
   "windows": {
     "arm64": {
-      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.13/QMix-Windows-arm64-1.0.13.exe",
-      "r2": "https://downloads.qmix.top/QMix-Windows-arm64-1.0.13.exe"
+      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.14/QMix-Windows-arm64-1.0.14.exe",
+      "r2": ""
     },
     "x64": {
-      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.13/QMix-Windows-x64-1.0.13.exe",
-      "r2": "https://downloads.qmix.top/QMix-Windows-x64-1.0.13.exe"
+      "github": "https://github.com/gddjag/QMix/releases/download/v1.0.14/QMix-Windows-x64-1.0.14.exe",
+      "r2": ""
     }
   }
 }
