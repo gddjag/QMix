@@ -1,4 +1,4 @@
-"""Generate the preview's static download cards and support section."""
+"""Generate the preview's static download cards."""
 from html import escape
 import re
 
@@ -106,43 +106,6 @@ def card(manifest, platform, name, minimum, minimum_en, architectures, extension
             f'{notice(platform)}<details class="qd-detail"><summary>{label("查看 SHA-256 校验值","View SHA-256 checksums")}</summary>'
             f'<div class="qd-detail-body">{checksum_body}</div></details></article>')
 
-
-def render_support(images=None):
-    cards = []
-    for key, brand, name, english, hint, english_hint in (
-        ('support-wechat', 'WECHAT', '微信支持', 'WeChat Pay',
-         '微信扫码 · 点击放大', 'Scan with WeChat · Tap to enlarge'),
-        ('support-alipay', 'ALIPAY', '支付宝支持', 'Alipay',
-         '支付宝扫码 · 点击放大', 'Scan with Alipay · Tap to enlarge'),
-    ):
-        alt = '微信收款码' if brand == 'WECHAT' else '支付宝收款码'
-        alt_en = f'{english} payment QR code'
-        image_attr = f'src="{escape(images[key], quote=True)}"' if images else f'data-image="{key}"'
-        cards.append(
-            f'<article class="support-method"><header><span lang="en">{brand}</span>{label(name,english,"h3")}</header>'
-            f'<button type="button" class="support-zoom" aria-haspopup="dialog" aria-controls="shot-dialog" '
-            f'aria-label="放大{alt}" data-aria-zh="放大{alt}" data-aria-en="Enlarge {alt_en}">'
-            f'<img {image_attr} alt="{alt}" data-alt-zh="{alt}" data-alt-en="{alt_en}" '
-            f'width="196" height="196" loading="lazy">{label(hint,english_hint,"span","support-hint")}</button></article>'
-        )
-    return (
-        '<section id="support-author" class="qd-support" aria-labelledby="support-title"><div class="wrap">'
-        '<header class="support-intro">'
-        + label('KEEP GOOD SOUND GOING / 一起，让 QMix 更好', 'KEEP GOOD SOUND GOING', 'p', 'support-kicker')
-        + '<h2 id="support-title">'
-        + label('支持 QMix', 'Support QMix') + label('持续生长', 'Help it grow', 'span', 'support-accent') + '</h2>'
-        + label('软件永久免费使用。持续开发与维护需要时间，也需要设备适配和测试投入。如果 QMix 为你的直播带来了便利，欢迎通过小额打赏支持后续开发。',
-                'QMix is free to use, always. Development, maintenance and device testing take time. If QMix makes streaming easier for you, a small tip helps fund that work.',
-                'p', 'support-lead')
-        + label('你的支持将用于软件优化、功能迭代、多平台适配与持续更新。',
-                'Your support helps improve the mixer, develop new features and test updates across platforms.',
-                'p', 'support-purpose')
-        + '</header><div class="support-methods">' + ''.join(cards) + '</div><div class="support-note">'
-        + label('打赏完全自愿，不绑定软件功能，也不提供专属特权。无论是否打赏，都可以免费使用 QMix 的全部内置功能。',
-                'Tips are entirely optional. All built-in QMix features are free for everyone. Tipping does not unlock extra features or privileges.', 'p')
-        + label('感谢每一份支持，也感谢你的使用与反馈。', 'Thank you for your support, for using QMix, and for sharing your feedback.', 'p', 'support-thanks')
-        + '</div></div></section>'
-    )
 
 def render_downloads(manifest):
     downloads = (f'<section class="qd-downloads" id="downloads"><div class="qd-wrap"><header class="qd-heading">'

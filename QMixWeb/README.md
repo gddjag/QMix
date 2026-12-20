@@ -5,7 +5,7 @@
 - 正式域名：`https://qmix.top/`
 - 联系作者：`djag@qq.com`
 - `index.html` 是可独立打开的原始单页，内嵌中英文页面、真实软件截图和带章节的桌面操作录像。
-- 上线构建会把内嵌图片和视频原样拆出，生成更小的 HTML；不会压缩、重画或修改截图和二维码。
+- 上线构建会把内嵌图片和视频原样拆出，生成更小的 HTML；不会压缩、重画或修改软件截图。
 
 ## 本地构建和预览
 
@@ -63,3 +63,7 @@ macOS 卡片保留 Apple 官方首次打开教程；签名和公证状态以对�
 - https://www.indexnow.org/documentation
 - https://developers.cloudflare.com/pages/get-started/direct-upload/
 - https://developers.cloudflare.com/pages/configuration/custom-domains/
+
+## 下载统计
+
+仅正式域名的下载按钮会向 pay.qmix.top 上报平台、架构对应的点击，不代表下载完成或安装。
