@@ -275,12 +275,13 @@ html[lang=en] h1{font-size:clamp(50px,5.1vw,86px);letter-spacing:-.065em;line-he
 .about{border-top:1px solid #fff1;background:linear-gradient(110deg,#151e31,#0c101a 80%)}
 .about-grid{display:grid;grid-template-columns:.8fr 1.3fr;align-items:start;gap:50px}.about .contact{display:inline-block;margin-top:16px;color:#b7ceff;font-size:16px;border-bottom:1px solid #7796c6}
 footer{padding:25px 0;background:#090c14;border-top:1px solid #263043}.footrow{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#a5b2c5;font-size:12px}.footrow a{display:inline-flex;gap:7px;align-items:center}
-#tutorial{margin:auto;padding:0;width:min(94vw,1100px,145dvh);max-width:none;max-height:95dvh;color:#edf4ff;background:#0e1524;border:1px solid #354665;border-radius:16px}
-#tutorial::backdrop{background:#020610df}
-#tutorial header{display:flex;align-items:center;gap:14px;padding:10px 14px}
-#tutorial a{margin-left:auto;color:#accaff;font-size:14px}
-#tutorial button{font-size:24px;width:40px;height:40px;color:inherit}
-#tutorial iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;max-height:calc(94dvh - 62px);background:black;border:0}
+#tutorial{margin:auto;padding:0;width:min(94vw,1120px,calc((94dvh - 58px)*16/9));max-width:none;max-height:none;color:#f5f6f3;background:#191d1b;border:1px solid #696f66;border-radius:4px}
+#tutorial::backdrop{background:rgba(7,10,9,.91)}
+#tutorial header{display:flex;align-items:center;gap:10px;padding:6px 12px;font-size:15px}
+#tutorial a{margin-left:auto;color:#d1ff48;font-size:13px}
+#tutorial button{font-size:13px;padding:0 12px;height:44px;border:1px solid #64695f;border-radius:2px;background:transparent;color:inherit}
+#tutorial button:hover{background:#333933}
+#tutorial video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:black}
 #shot-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:none;background:#060a13f7;color:white;padding:0}
 #shot-dialog[open]{display:grid;place-items:center;align-content:center;gap:12px}
 #shot-dialog::backdrop{background:#06080cdd}.dialog-close{position:absolute;top:20px;right:20px;padding:10px 17px;border-radius:25px;border:1px solid #64728b;background:#192033;color:#fff;z-index:1}
@@ -585,25 +586,33 @@ html[data-motion=off] .screen.turn{animation:none}
 <footer><div class="footrow wrap"><span>QMix · 轻麦</span><a href="#home"><span data-zh="返回顶部" data-en="Back to top" >返回顶部</span><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><use href="#ic-up"></use></svg></a></div></footer>
 <dialog id="tutorial" aria-labelledby="tutorial-title">
 <header><strong id="tutorial-title" data-zh="使用教程" data-en="Video tutorial">使用教程</strong>
-<a href="https://www.douyin.com/video/7721840579788786986" target="_blank" rel="noopener noreferrer" data-zh="在抖音打开 ↗" data-en="Open in Douyin ↗">在抖音打开 ↗</a>
-<button type="button" autofocus aria-label="关闭 / Close">×</button></header>
+<a href="https://www.douyin.com/video/7721840579788786986" target="_blank" rel="noopener noreferrer" data-zh="在抖音观看 ↗" data-en="Watch on Douyin ↗">在抖音观看 ↗</a>
+<button type="button" autofocus data-zh="关闭" data-en="Close">关闭</button></header>
+<video controls playsinline preload="none" aria-labelledby="tutorial-title"></video>
 </dialog>
 <script>
 (()=>{
   const box=document.getElementById('tutorial');
+  const player=box.querySelector('video');
   document.getElementById('tutorial-open').onclick=()=>{
     if(box.open)return;
-    box.querySelector("iframe")?.remove();
-    const player=document.createElement('iframe');
-    player.title='QMix '+document.getElementById('tutorial-title').textContent;
-    player.allow='autoplay; fullscreen; picture-in-picture';
-    player.src='https://open.douyin.com/player/video?vid=7721840579788786986&autoplay=1';
-    box.append(player);
     box.showModal();
+    player.src='qmix-tutorial.mp4';
+    player.play().catch(error=>{
+      if(error.name==='NotAllowedError' && box.open){
+        player.muted=true;
+        player.play().catch(()=>{});
+      }
+    });
   };
   box.querySelector('button').onclick=()=>box.close();
   box.onclick=e=>{if(e.target===box)box.close()};
-  box.onclose=()=>{if(!box.open)box.querySelector("iframe")?.remove()};
+  box.onclose=()=>{
+    if(box.open)return;
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  };
 })();
 </script>
 <dialog id="shot-dialog" aria-labelledby="shot-title"><button class="dialog-close" type="button"><span data-zh="关闭" data-en="Close" >关闭</span> ×</button><img alt="" id="large-shot"><p class="dialog-title" id="shot-title"></p></dialog>

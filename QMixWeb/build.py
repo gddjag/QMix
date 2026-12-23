@@ -55,7 +55,7 @@ def build():
         if len(source.encode()) >= 2_000_000:
             raise ValueError('Large inline payload remains in the published HTML')
         (stage/'index.html').write_text(source,encoding='utf-8')
-        for name in ('robots.txt','sitemap.xml','_headers','_redirects'):
+        for name in ('qmix-tutorial.mp4','robots.txt','sitemap.xml','_headers','_redirects'):
             shutil.copy2(ROOT/name,stage/name)
         for file in ROOT.glob('*.txt'):
             if re.fullmatch(r'[a-f0-9]{32}\.txt',file.name) and file.read_text().strip()==file.stem:
