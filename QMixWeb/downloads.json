@@ -2,43 +2,43 @@
   "macos": {
     "arm64": {
       "github": "https://github.com/gddjag/QMix/releases/download/v1.1.6/QMix-macOS-arm64-1.1.6.pkg",
-      "r2": "https://downloads.qmix.top/QMix-macOS-arm64-1.1.6.pkg"
+      "r2": "https://downloads.qmix.top/recovery-116/QMix-macOS-arm64-1.1.6.pkg"
     },
     "x86_64": {
       "github": "https://github.com/gddjag/QMix/releases/download/v1.1.6/QMix-macOS-x86_64-1.1.6.pkg",
-      "r2": "https://downloads.qmix.top/QMix-macOS-x86_64-1.1.6.pkg"
+      "r2": "https://downloads.qmix.top/recovery-116/QMix-macOS-x86_64-1.1.6.pkg"
     }
   },
   "release": {
     "macos": {
       "arm64": {
-        "sha256": "f426e111ccb098a9c6fffcc53165d5b97c8ee846b3c6102ce7cdf67db88b853d"
+        "sha256": "35f0c0afd19df03303026c8d06728b3d6c2952af87c26acb2e9bdcc10fdf84fc"
       },
       "version": "1.1.6",
       "x86_64": {
-        "sha256": "762776de8d0b4631cc6f42cddf8130805ad4d2af49b1c329951bc7278f5061c7"
+        "sha256": "4a29a5ae204ac373d54e0133d7bb18913ed51dc1816ea637e24a6c5ab0aa2fe0"
       },
       "available": true
     },
     "windows": {
       "arm64": {
-        "sha256": "559ee17270039ced2a1bb619f5a41e383cd12bca622462ab44b3530cef5e6180"
+        "sha256": "36e86e2f4afa6e3af597a44a318c6a6b6b0ddaa09a9c290027791ec66ab75898"
       },
       "available": true,
       "version": "1.1.6",
       "x64": {
-        "sha256": "42b7e37b36f336be509d32465e90f3afb7d556a83d1c60ea59db8882bb0c048d"
+        "sha256": "b4104b7c59d7a6900769017ce43800ea12e6c13684aeb164dd8388076c25744a"
       }
     }
   },
   "windows": {
     "arm64": {
       "github": "https://github.com/gddjag/QMix/releases/download/v1.1.6/QMix-Windows-arm64-1.1.6.exe",
-      "r2": "https://downloads.qmix.top/QMix-Windows-arm64-1.1.6.exe"
+      "r2": "https://downloads.qmix.top/recovery-116/QMix-Windows-arm64-1.1.6.exe"
     },
     "x64": {
       "github": "https://github.com/gddjag/QMix/releases/download/v1.1.6/QMix-Windows-x64-1.1.6.exe",
-      "r2": "https://downloads.qmix.top/QMix-Windows-x64-1.1.6.exe"
+      "r2": "https://downloads.qmix.top/recovery-116/QMix-Windows-x64-1.1.6.exe"
     }
   }
 }
